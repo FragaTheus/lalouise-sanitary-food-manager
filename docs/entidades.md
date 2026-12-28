@@ -153,10 +153,20 @@ Na movimentação, a etiqueta principal é a de destino, e as duas etiquetas
 pertencem ao lote do evento. A manipulação pode ser registrada sem etiqueta. Os
 registros estão em [RN-015 e RN-016](./requisitos.md#rastreabilidade).
 
+A primeira etiqueta do lote é a raiz. Uma etiqueta é folha se ainda não aparece
+como origem em um evento de movimentação do lote. Assim, a raiz também é folha
+até a primeira movimentação, sem que a etiqueta precise referenciar sua antecessora.
+
 ### Notificação (herda de Entidade base)
 
 | Nome | Tipo |
 | --- | --- |
-| Etiqueta | Etiqueta |
+| Etiqueta | Etiqueta que era folha no momento do aviso |
+| Destinatário | Autenticação de supervisor do restaurante do lote ou de consultor |
+| Tipo de aviso | Opção: antecipado ou no vencimento |
 | Mensagem | Texto |
 | Data e hora da notificação | Data e hora |
+
+O lote e o restaurante da notificação são os da etiqueta. Não há mais de uma
+notificação do mesmo tipo para a mesma etiqueta e destinatário. A notificação é
+informativa e não exige confirmação.

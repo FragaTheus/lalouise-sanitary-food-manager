@@ -16,7 +16,7 @@ Usuário de um **Restaurante** responsável por acompanhar os vencimentos e geri
 Usuário de um único **Restaurante** que participa da etiquetagem dos alimentos.
 
 **Operador**:
-Usuário que executa uma operação de etiquetagem ou de movimentação de alimentos.
+**Consultor**, **Supervisor** ou **Colaborador** que emite, reimprime ou movimenta uma **Etiqueta** no seu âmbito de atuação.
 
 **Restaurante**:
 Cliente da consultoria onde os alimentos são etiquetados.
@@ -50,6 +50,12 @@ Unidade de rastreabilidade de um alimento em um **Restaurante**. Reúne as **Eti
 Identificação de um **Lote** em um **Armazenamento**, com **Vencimento** definido.
 _Avoid_: Rótulo
 
+**Etiqueta raiz**:
+Primeira **Etiqueta** de um **Lote**. Também é folha até dar origem a uma **Movimentação**.
+
+**Etiqueta folha**:
+**Etiqueta** que ainda não foi origem de uma **Movimentação** no **Lote**.
+
 **Cópia**:
 Impressão de uma **Etiqueta**.
 
@@ -63,7 +69,7 @@ Nova impressão de uma **Etiqueta** já emitida.
 Operação realizada sobre um alimento de um **Lote**.
 
 **Movimentação**:
-Transferência de um alimento de um **Armazenamento** para outro dentro do **Restaurante**.
+Transferência de um alimento de um **Armazenamento** para outro dentro do **Restaurante**. A etiqueta de origem fica movimentada, permanece no histórico e deixa de representar o alimento vigente para avisos.
 
 **Evento de rastreabilidade**:
 Registro datado de uma **Manipulação**, **Emissão**, **Reimpressão** ou **Movimentação** de um **Lote**, com seu responsável.
@@ -79,11 +85,5 @@ Alimento etiquetado cujo **Vencimento** se aproxima, conforme o critério defini
 **Alimento vencido**:
 Alimento etiquetado que passou do **Vencimento**.
 
-**Consumo**:
-Utilização do alimento etiquetado antes do **Vencimento**.
-
-**Descarte**:
-Eliminação do alimento etiquetado.
-
 **Notificação**:
-Aviso a um **Supervisor** sobre o **Vencimento** de um alimento ou seu **Descarte**.
+Aviso informativo sobre o **Vencimento** de uma **Etiqueta folha**, destinado aos **Supervisores** do restaurante do **Lote** e aos **Consultores**. Não exige confirmação.
