@@ -35,7 +35,8 @@ etiquetagem, supervisores e gerentes validam etiquetas e vencimentos em rondas p
 - O histórico permanece armazenado mesmo quando a etiqueta física é perdida, permitindo
   que a vigilância o consulte durante visitas sanitárias.
 - A revisão dos vencimentos é automática e informa os supervisores sobre os vencimentos
-  futuros, para que se concentrem na coordenação da equipe do setor.
+  dos seus restaurantes e os consultores sobre os de todos os restaurantes, sem exigir
+  que a equipe confirme consumo ou descarte.
 
 ## Objetivos
 
@@ -45,35 +46,13 @@ etiquetagem, supervisores e gerentes validam etiquetas e vencimentos em rondas p
 
 ## Público-alvo
 
-| Perfil | Necessidade |
-| --- | --- |
-| Consultor | Manter os catálogos, os restaurantes e as contas, e acompanhar o desempenho em todos os restaurantes. |
-| Supervisor | Acompanhar os vencimentos do seu restaurante e coordenar a equipe sem revisão manual. |
-| Colaborador | Etiquetar e movimentar alimentos com pouco esforço. |
+| Perfil      | Necessidade                                                                                           |
+| ----------- | ----------------------------------------------------------------------------------------------------- |
+| Consultor   | Manter os catálogos, os restaurantes e as contas, e acompanhar o desempenho em todos os restaurantes. |
+| Supervisor  | Acompanhar os vencimentos do seu restaurante e coordenar a equipe sem revisão manual.                 |
+| Colaborador | Etiquetar e movimentar alimentos com pouco esforço.                                                   |
 
 A vigilância sanitária consulta o histórico, mas não é usuária do sistema.
-
-## Escopo
-
-O produto cobre os casos de uso abaixo. Capacidades não listadas estão fora do escopo
-até que este documento seja atualizado.
-
-## Casos de uso
-
-Cada caso de uso é detalhado por requisitos funcionais, regras de negócio e requisitos
-não funcionais em [requisitos.md](./requisitos.md).
-
-| ID | Caso de uso | Resultado esperado |
-| --- | --- | --- |
-| UC-01 | Gerenciar acesso | Usuários entram e saem do sistema, recuperam a senha e mantêm o próprio perfil. |
-| UC-02 | Gerenciar usuários | Consultores e supervisores mantêm as contas de acordo com a sua atuação. |
-| UC-03 | Gerenciar restaurantes | A consultoria mantém os restaurantes atendidos. |
-| UC-04 | Gerenciar armazenamentos | Os tipos de armazenamento são mantidos e vinculados a cada restaurante. |
-| UC-05 | Gerenciar catálogo de alimentos | Produtos, categorias e prazos de validade são mantidos de forma única para todos os restaurantes. |
-| UC-06 | Gerenciar etiquetas | Os colaboradores emitem, reimprimem e movimentam etiquetas com o vencimento calculado. |
-| UC-07 | Rastrear alimentos | O histórico de manipulação, emissão, reimpressão e movimentação fica disponível para consulta. |
-| UC-08 | Acompanhar vencimentos | Os supervisores são avisados dos vencimentos e confirmam consumo ou descarte. |
-| UC-09 | Monitorar indicadores | A consultoria acompanha emissões, vencimentos próximos e vencidos por período e restaurante. |
 
 ## Indicadores de sucesso
 

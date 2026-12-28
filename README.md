@@ -14,12 +14,11 @@ em restaurantes orientais.
 
 | Documento | Conteúdo |
 | --- | --- |
-| [PRD](docs/prd.md) | Visão, problema, público-alvo, escopo e casos de uso UC-01 a UC-09. |
-| [Requisitos](docs/requisitos.md) | Requisitos funcionais (RF), regras de negócio (RN) e requisitos não funcionais (RNF), sem decisões técnicas. |
+| [PRD](docs/prd.md) | Visão, problema, objetivos e público-alvo. |
+| [Requisitos](docs/requisitos.md) | Casos de uso UC-01 a UC-09, requisitos funcionais (RF), regras de negócio (RN) e requisitos não funcionais (RNF), sem decisões técnicas. |
 | [Entidades](docs/entidades.md) | Modelo de domínio: contas e acesso, catálogos globais, restaurantes, etiquetagem e rastreabilidade. |
 | [Glossário](GLOSSARY.md) | Linguagem do domínio usada nos documentos, nas especificações e no código. |
 | [ADRs](docs/adr/) | Decisões de modelagem: prazos de validade no produto, rastreabilidade por lote e eventos, recuperação de senha. |
-| [Divergências](docs/divergencias.md) | Lacunas e conflitos entre os documentos que aguardam decisão do responsável. |
 | [Constituição](.specify/memory/constitution.md) | Princípios e governança do projeto. |
 | [Instruções do Copilot](.github/copilot-instructions.md) | Regras normativas comuns: arquitetura, ambiente, testes e aprovação, branches, QA e release. |
 
@@ -38,10 +37,11 @@ Resumo dos requisitos; os identificadores remetem a [requisitos.md](docs/requisi
   resultante for posterior ao da origem (RN-013, RN-014).
 - **Rastreabilidade:** cada evento de manipulação, emissão, reimpressão ou movimentação
   registra o lote, o responsável, a data e a hora (RN-015).
-- **Vencimentos:** o supervisor é avisado três, dois e um dia antes do vencimento, até a
-  confirmação de consumo ou descarte (RN-019, RN-020).
+- **Vencimentos:** os supervisores do restaurante e os consultores recebem avisos
+  informativos apenas para etiquetas folha, seis horas antes e no momento do
+  vencimento, sem exigir confirmação (RF-028, RN-019 a RN-021).
 
-As decisões ainda abertas estão em [divergências](docs/divergencias.md).
+As decisões ainda abertas estão em [Questões em aberto](docs/requisitos.md#questões-em-aberto).
 
 ## Arquitetura
 

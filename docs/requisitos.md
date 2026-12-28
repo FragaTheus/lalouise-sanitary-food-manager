@@ -28,7 +28,7 @@ daqui. As decisões técnicas pertencem ao plano.
 | --- | --- |
 | RF-001 | O sistema deve autenticar os usuários. |
 | RF-002 | O sistema deve permitir que o usuário encerre seu acesso. |
-| RF-003 | O sistema deve permitir que o usuário recupere sua senha. |
+| RF-003 | O sistema deve permitir que o usuário recupere sua senha por meio de um link enviado por e-mail. |
 | RF-004 | O sistema deve permitir que cada usuário consulte seu perfil e edite seu nome, e-mail e senha. |
 
 ### Usuários (UC-02)
@@ -36,9 +36,9 @@ daqui. As decisões técnicas pertencem ao plano.
 | ID | Requisito |
 | --- | --- |
 | RF-005 | O consultor deve poder cadastrar consultores, supervisores e colaboradores. |
-| RF-006 | O supervisor deve poder cadastrar supervisores e colaboradores. |
-| RF-007 | O consultor e o supervisor devem poder editar o nome, o e-mail e a senha de usuários, e desativá-los ou bloqueá-los. |
-| RF-008 | O consultor deve poder consultar, buscar e filtrar todos os usuários e os usuários de cada restaurante. O supervisor deve poder fazê-lo para os usuários por restaurante. |
+| RF-006 | O supervisor deve poder cadastrar supervisores e colaboradores apenas no seu restaurante. |
+| RF-007 | O consultor e o supervisor devem poder editar o nome, o e-mail e a senha de usuários, e desativá-los ou bloqueá-los. O supervisor só pode gerenciar contas com função de colaborador ou supervisor do próprio restaurante. |
+| RF-008 | O consultor deve poder consultar, buscar e filtrar todos os usuários e os usuários de cada restaurante. O supervisor só pode fazê-lo para os colaboradores e supervisores do próprio restaurante. |
 
 ### Restaurantes (UC-03)
 
@@ -60,7 +60,7 @@ daqui. As decisões técnicas pertencem ao plano.
 
 | ID | Requisito |
 | --- | --- |
-| RF-015 | O consultor deve poder cadastrar categorias, editar seu nome e desativá-las. |
+| RF-015 | O consultor deve poder cadastrar categorias, editar seu nome e desativá-las ou reativá-las. |
 | RF-016 | O sistema deve permitir consultar, buscar e filtrar categorias, inclusive para seleção. |
 | RF-017 | O consultor deve poder cadastrar produtos, editar seu nome e sua categoria e desativá-los ou reativá-los. |
 | RF-018 | O consultor deve poder vincular um tipo de armazenamento a um produto e definir ou alterar o prazo de validade dessa combinação. |
@@ -70,11 +70,11 @@ daqui. As decisões técnicas pertencem ao plano.
 
 | ID | Requisito |
 | --- | --- |
-| RF-020 | O sistema deve permitir emitir etiquetas, com a seleção do produto, do armazenamento do restaurante e da quantidade de cópias. |
+| RF-020 | Consultores, supervisores e colaboradores devem poder emitir etiquetas, com a seleção do produto, do armazenamento do restaurante e da quantidade de cópias. |
 | RF-021 | O sistema deve calcular o vencimento da etiqueta a partir do prazo de validade aplicável. |
 | RF-022 | O sistema deve solicitar a impressão das cópias sem pedir nova confirmação ao operador. |
-| RF-023 | O sistema deve permitir reimprimir uma etiqueta. |
-| RF-024 | O sistema deve permitir movimentar um alimento para outro armazenamento do restaurante, emitindo uma nova etiqueta. |
+| RF-023 | Consultores, supervisores e colaboradores devem poder reimprimir uma etiqueta. |
+| RF-024 | Consultores, supervisores e colaboradores devem poder movimentar um alimento para outro armazenamento do restaurante, emitindo uma nova etiqueta. |
 | RF-025 | O sistema deve permitir consultar, buscar e filtrar etiquetas por restaurante e consultar seus detalhes. |
 
 ### Rastreabilidade (UC-07)
@@ -88,10 +88,12 @@ daqui. As decisões técnicas pertencem ao plano.
 
 | ID | Requisito |
 | --- | --- |
-| RF-028 | O sistema deve notificar o supervisor sobre os vencimentos que se aproximam. |
-| RF-029 | O sistema deve permitir confirmar o consumo ou o descarte de um alimento etiquetado. |
-| RF-030 | O sistema deve notificar a confirmação de descarte. |
-| RF-031 | O sistema deve permitir consultar, buscar e filtrar notificações por restaurante e de todos os restaurantes, e consultar seus detalhes. |
+| RF-028 | O sistema deve enviar avisos informativos de vencimento por etiqueta folha somente aos supervisores do restaurante do lote da etiqueta e aos consultores, que podem receber avisos de todos os restaurantes. |
+| RF-031 | Supervisores devem poder consultar, buscar e filtrar notificações do próprio restaurante e consultar seus detalhes. Consultores devem poder fazer essas operações por restaurante ou para todos os restaurantes. |
+
+Os avisos não exigem confirmação. O fluxo também não exige confirmação de consumo ou
+descarte nem envia avisos sobre essas confirmações. Os requisitos RF-029 e RF-030 foram
+retirados.
 
 ### Indicadores (UC-09)
 
@@ -109,6 +111,8 @@ daqui. As decisões técnicas pertencem ao plano.
 | RN-001 | O consultor atua em todos os restaurantes. |
 | RN-002 | Cada colaborador pertence a um único restaurante e exerce a função de colaborador ou de supervisor. O supervisor usa a mesma conta de colaborador, com as permissões da sua função. |
 | RN-003 | A autorização de recuperação de senha expira, só pode ser usada uma vez e deixa de valer se for revogada. |
+| RN-022 | Na gestão do restaurante, o supervisor só pode alterar contas de colaboradores e supervisores e gerenciar vínculos de armazenamento no próprio restaurante, sem alterar o cadastro do restaurante, os catálogos globais ou contas de consultores. |
+| RN-023 | O bloqueio do restaurante impede o login e qualquer operação de seus colaboradores e supervisores, inclusive em sessões já abertas. O consultor mantém o acesso de gestão, mas não pode emitir, reimprimir nem movimentar etiquetas nesse restaurante. |
 
 ### Catálogos
 
@@ -144,9 +148,10 @@ daqui. As decisões técnicas pertencem ao plano.
 | ID | Regra |
 | --- | --- |
 | RN-018 | O indicador de alimentos próximos do vencimento inclui os itens a partir de três dias antes de vencer. |
-| RN-019 | O supervisor é notificado três, dois e um dia antes do vencimento. |
-| RN-020 | A confirmação de consumo ou de descarte interrompe os avisos de vencimento. |
-| RN-021 | Depois do último aviso programado, não são enviados lembretes adicionais. Somente a confirmação de descarte é notificada; a de consumo não. |
+| RN-019 | Para cada etiqueta folha, os destinatários do RF-028 são notificados seis horas antes do vencimento e no momento do vencimento. |
+| RN-020 | A primeira etiqueta do lote é a raiz e também é folha enquanto não der origem a uma movimentação. Após uma movimentação, a etiqueta de origem permanece no histórico e deixa de gerar avisos; a de destino é folha enquanto não for origem de outra movimentação. Os avisos usam o vencimento da própria folha. |
+| RN-021 | Cada destinatário recebe no máximo um aviso antecipado e um aviso no vencimento por etiqueta. Cópias e reimpressões não geram avisos adicionais, e não há lembretes após o vencimento. |
+| RN-024 | O fuso horário de São Paulo (Brasil) rege vencimentos e avisos. |
 
 ## Requisitos não funcionais
 
@@ -172,18 +177,12 @@ projeto antes de serem considerados requisitos. Nenhum deve citar tecnologia.
 
 ## Questões em aberto
 
-- **Operador:** o PRD usa operador para quem emite, reimprime e movimenta, mas o modelo
-  só tem consultor, supervisor e colaborador. Definir quais perfis podem executar
-  essas operações, inclusive se o consultor pode.
-- **Consumo e descarte:** definir quem confirma, para quem o descarte é notificado e
-  como a confirmação é registrada, pois o modelo de entidades ainda não a contempla.
-- **Restaurantes:** definir quem cadastra, edita, desativa e bloqueia restaurantes, e o
-  que o bloqueio ou a desativação impedem para o restaurante e seus usuários.
-- **Usuários:** confirmar que o supervisor só gerencia os usuários do seu restaurante
-  e definir os efeitos de desativar e bloquear uma conta.
-- **Categorias:** definir se uma categoria desativada pode ser reativada.
-- **Fuso horário:** definir qual fuso rege vencimentos e os avisos de um, dois e três dias.
-- **Prazos de uma etiqueta:** definir se os avisos são recalculados quando o alimento é
-  movimentado e a etiqueta muda.
+- **Restaurantes:** detalhar as permissões de gestão, os efeitos da desativação e
+  as transições a partir do bloqueio.
+- **Usuários:** definir os efeitos de desativar e bloquear uma conta, as transições
+  permitidas e confirmar se o supervisor pode alterar a senha de outras contas.
+- **Aviso antecipado fora da janela:** definir na especificação o que acontece quando
+  uma etiqueta é emitida, inclusive por movimentação, após o momento previsto para o
+  aviso de seis horas.
 - **Tempo de vida da recuperação de senha e retenção das solicitações:** definir na
   especificação de autenticação.
